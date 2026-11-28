@@ -1,0 +1,6 @@
+{
+  "name": "SKILL.builder",
+  "description": "Professional career roadmap platform curating premier free resources, featuring AI-guided project milestones, knowledge assessments, and real-time mentorship.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

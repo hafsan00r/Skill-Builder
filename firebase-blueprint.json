@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user progress and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "totalPoints": { "type": "integer" },
+        "currentRoadmapId": { "type": "string" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Roadmap": {
+      "title": "Learning Roadmap",
+      "description": "A curated path for a specific track.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "track": { "type": "string" },
+        "isJobReadyMode": { "type": "boolean" },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/entities/Step"
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Step": {
+      "title": "Roadmap Step",
+      "description": "An individual lesson or project in a roadmap.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "url": { "type": "string" },
+        "type": { "type": "string", "enum": ["video", "doc", "project", "quiz"] },
+        "isCompleted": { "type": "boolean" },
+        "quizPassed": { "type": "boolean" },
+        "projectUrl": { "type": "string" }
+      }
+    },
+    "Challenge": {
+      "title": "Mini-Challenge",
+      "description": "Time-bound building tasks.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "completed", "expired"] },
+        "endTime": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Root user document."
+    },
+    "/roadmaps/{roadmapId}": {
+      "schema": "Roadmap",
+      "description": "Roadmaps created for users."
+    },
+    "/challenges/{challengeId}": {
+      "schema": "Challenge",
+      "description": "Individual user challenges."
+    }
+  }
+}
